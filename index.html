@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A-Mark Foundation Programs - Combined Map</title>
+    <script src="https://cdn.amcharts.com/lib/4/core.js"></script>
+    <script src="https://cdn.amcharts.com/lib/4/maps.js"></script>
+    <script src="https://cdn.amcharts.com/lib/4/geodata/usaLow.js"></script>
+    <script src="https://cdn.amcharts.com/lib/4/themes/animated.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #201f5c;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+        #chartdiv {
+            width: 100%;
+            height: 600px;
+            background: transparent;
+        }
+        .legend {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 30px;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 6px;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .legend-color {
+            width: 40px;
+            height: 30px;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+        }
+        .legend-color.all-three {
+            background: linear-gradient(135deg, #2ca25f 0%, #2ca25f 50%, transparent 50%),
+                        linear-gradient(45deg, transparent 50%, #2ca25f 50%);
+            background-size: 8px 8px;
+            background-color: #99d8c9;
+        }
+        .legend-color.two-programs {
+            background: #66c2a4;
+        }
+        .legend-color.one-program {
+            background: #99d8c9;
+        }
+        .legend-color.no-program {
+            background: #e0e0e0;
+        }
+        .legend-text {
+            font-size: 14px;
+            color: #333;
+        }
+        .program-list {
+            margin-top: 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .program-card {
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 6px;
+            border-left: 4px solid #201f5c;
+        }
+        .program-card h3 {
+            color: #201f5c;
+            margin-top: 0;
+        }
+        .program-card ul {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+        .program-card li {
+            margin: 5px 0;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>A-Mark Foundation Programs Across the United States</h1>
+        <p class="subtitle">Combined map showing all three programs: A-Mark Prizes, Scholarships, and Student Journalism Awards</p>
+        
+        <div id="chartdiv"></div>
+        
+        <div class="legend">
+            <div class="legend-item">
+                <div class="legend-color all-three"></div>
+                <div class="legend-text"><strong>All 3 Programs</strong></div>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color two-programs"></div>
+                <div class="legend-text"><strong>2 Programs</strong></div>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color one-program"></div>
+                <div class="legend-text"><strong>1 Program</strong></div>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color no-program"></div>
+                <div class="legend-text"><strong>No Programs</strong></div>
+            </div>
+        </div>
+
+        <div class="program-list">
+            <div class="program-card">
+                <h3>🏆 A-Mark Prizes for Investigative Reporting</h3>
+                <p><strong>35 States</strong></p>
+                <ul>
+                    <li>Alaska, Arkansas, California, Colorado, Connecticut</li>
+                    <li>Delaware, District of Columbia, Florida, Georgia, Hawaii</li>
+                    <li>Idaho, Illinois, Indiana, Iowa, Kansas</li>
+                    <li>Kentucky, Louisiana, Maine, Maryland, Michigan</li>
+                    <li>Minnesota, Missouri, Nebraska, New York, North Carolina</li>
+                    <li>North Dakota, Ohio, Oklahoma, Oregon, Pennsylvania</li>
+                    <li>South Carolina, South Dakota, Tennessee, Virginia, Wisconsin, Wyoming</li>
+                </ul>
+            </div>
+            
+            <div class="program-card">
+                <h3>🎓 A-Mark Journalism Master's Scholarships</h3>
+                <p><strong>16 States</strong></p>
+                <ul>
+                    <li>Arizona, Arkansas, California, District of Columbia</li>
+                    <li>Georgia, Illinois, Maryland, Massachusetts</li>
+                    <li>Michigan, Missouri, New York, North Carolina</li>
+                    <li>Oregon, Pennsylvania, Utah, West Virginia</li>
+                </ul>
+            </div>
+            
+            <div class="program-card">
+                <h3>📰 A-Mark Student Journalism Awards</h3>
+                <p><strong>5 States</strong></p>
+                <ul>
+                    <li>Arizona, California, Michigan, Oregon, Texas</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Themes
+        am4core.useTheme(am4themes_animated);
+
+        // Create map instance
+        var chart = am4core.create("chartdiv", am4maps.MapChart);
+        chart.geodata = am4geodata_usaLow;
+        chart.projection = new am4maps.projections.AlbersUsa();
+        
+        // Set background to transparent
+        chart.background.fill = am4core.color("#ffffff");
+        chart.background.fillOpacity = 0;
+
+        // Create map polygon series
+        var polygonSeries = chart.series.push(new am4maps.MapPolygonSeries());
+        polygonSeries.useGeodata = true;
+        polygonSeries.exclude = ["US-VI", "US-MP", "US-AS", "US-GU", "US-PR"];
+
+        // Define program data
+        var programData = {
+            // All 3 programs (with striped pattern)
+            "US-CA": { programs: 3, names: ["Prizes", "Scholarships", "Awards"] },
+            "US-MI": { programs: 3, names: ["Prizes", "Scholarships", "Awards"] },
+            "US-OR": { programs: 3, names: ["Prizes", "Scholarships", "Awards"] },
+            "US-AZ": { programs: 2, names: ["Scholarships", "Awards"] },
+            
+            // 2 programs
+            "US-AR": { programs: 2, names: ["Prizes", "Scholarships"] },
+            "US-GA": { programs: 2, names: ["Prizes", "Scholarships"] },
+            "US-IL": { programs: 2, names: ["Prizes", "Scholarships"] },
+            "US-MD": { programs: 2, names: ["Prizes", "Scholarships"] },
+            "US-MO": { programs: 2, names: ["Prizes", "Scholarships"] },
+            "US-NY": { programs: 2, names: ["Prizes", "Scholarships"] },
+            "US-NC": { programs: 2, names: ["Prizes", "Scholarships"] },
+            "US-PA": { programs: 2, names: ["Prizes", "Scholarships"] },
+            "US-DC": { programs: 2, names: ["Prizes", "Scholarships"] },
+            
+            // 1 program - Prizes only
+            "US-AK": { programs: 1, names: ["Prizes"] },
+            "US-CO": { programs: 1, names: ["Prizes"] },
+            "US-CT": { programs: 1, names: ["Prizes"] },
+            "US-DE": { programs: 1, names: ["Prizes"] },
+            "US-FL": { programs: 1, names: ["Prizes"] },
+            "US-HI": { programs: 1, names: ["Prizes"] },
+            "US-ID": { programs: 1, names: ["Prizes"] },
+            "US-IN": { programs: 1, names: ["Prizes"] },
+            "US-IA": { programs: 1, names: ["Prizes"] },
+            "US-KS": { programs: 1, names: ["Prizes"] },
+            "US-KY": { programs: 1, names: ["Prizes"] },
+            "US-LA": { programs: 1, names: ["Prizes"] },
+            "US-ME": { programs: 1, names: ["Prizes"] },
+            "US-MN": { programs: 1, names: ["Prizes"] },
+            "US-NE": { programs: 1, names: ["Prizes"] },
+            "US-ND": { programs: 1, names: ["Prizes"] },
+            "US-OH": { programs: 1, names: ["Prizes"] },
+            "US-OK": { programs: 1, names: ["Prizes"] },
+            "US-SC": { programs: 1, names: ["Prizes"] },
+            "US-SD": { programs: 1, names: ["Prizes"] },
+            "US-TN": { programs: 1, names: ["Prizes"] },
+            "US-VA": { programs: 1, names: ["Prizes"] },
+            "US-WI": { programs: 1, names: ["Prizes"] },
+            "US-WY": { programs: 1, names: ["Prizes"] },
+            
+            // 1 program - Scholarships only
+            "US-MA": { programs: 1, names: ["Scholarships"] },
+            "US-UT": { programs: 1, names: ["Scholarships"] },
+            "US-WV": { programs: 1, names: ["Scholarships"] },
+            
+            // 1 program - Awards only
+            "US-TX": { programs: 1, names: ["Awards"] }
+        };
+
+        // Configure series
+        var polygonTemplate = polygonSeries.mapPolygons.template;
+        polygonTemplate.tooltipText = "{name}: {programs}";
+        polygonTemplate.strokeWidth = 1;
+        polygonTemplate.stroke = am4core.color("#ffffff");
+
+        // Add hover state
+        var hs = polygonTemplate.states.create("hover");
+        hs.properties.fill = am4core.color("#2171b5");
+
+        // Color states based on number of programs
+        polygonSeries.events.on("inited", function() {
+            polygonSeries.mapPolygons.each(function(polygon) {
+                var id = polygon.dataItem.dataContext.id;
+                var data = programData[id];
+                
+                if (data) {
+                    if (data.programs === 3) {
+                        // All 3 programs - use striped pattern
+                        polygon.fill = am4core.color("#99d8c9");
+                        
+                        // Create pattern for states with all 3 programs
+                        var pattern = new am4core.LinePattern();
+                        pattern.width = 8;
+                        pattern.height = 8;
+                        pattern.strokeWidth = 2;
+                        pattern.stroke = am4core.color("#2ca25f");
+                        pattern.rotation = 45;
+                        polygon.fillPattern = pattern;
+                        
+                    } else if (data.programs === 2) {
+                        polygon.fill = am4core.color("#66c2a4");
+                    } else {
+                        polygon.fill = am4core.color("#99d8c9");
+                    }
+                    
+                    // Enhanced tooltip
+                    polygon.tooltipText = "{name}\n" + data.names.join(", ");
+                } else {
+                    polygon.fill = am4core.color("#e0e0e0");
+                    polygon.tooltipText = "{name}\nNo programs";
+                }
+            });
+        });
+
+        // Add zoom control
+        chart.zoomControl = new am4maps.ZoomControl();
+        chart.zoomControl.align = "right";
+        chart.zoomControl.valign = "bottom";
+        chart.zoomControl.marginRight = 15;
+        chart.zoomControl.marginBottom = 15;
+
+        // Make map responsive
+        chart.responsive.enabled = true;
+    </script>
+</body>
+</html>
